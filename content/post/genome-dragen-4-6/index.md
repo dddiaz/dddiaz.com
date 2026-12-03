@@ -97,6 +97,8 @@ I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575
 
 **What a study found.** A [2023 study](https://doi.org/10.1016/S2213-8587(22)00340-0) (Dawed et al., Lancet Diabetes & Endocrinology) looked at 4,571 people with Type 2 Diabetes starting a GLP-1 drug. People carrying this variant had a 0.25 percentage point bigger drop in HbA1c per copy. HbA1c is a measure of average blood glucose over 3 months and these drugs typically drop that number by 1.
 
+<div class="gx-widget" id="gx-hba1c"></div>
+
 **Who carries it.** This part is interesting:
 
 | Population | How common |
@@ -105,6 +107,8 @@ I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575
 | African | 0.24% |
 | European (non-Finnish) | 0.02% |
 | East Asian, South Asian | ~0% |
+
+<div class="gx-widget" id="gx-carriers"></div>
 
 This variant is rare in most of the world but more common in people with Indigenous American ancestry, including Hispanic and Latino populations. It is also another reminder that drug-response research done mostly in European populations can completely miss variants like this one. Another reason I am proud to have [participated in a few clinical trials](/post/clinical-trial-1/).
 
@@ -122,7 +126,12 @@ One gene variant in this area stood out: **CYP2B6**.
 
 **What that means.** Drugs that this enzyme breaks down may stick around in my body longer than expected, so a standard dose could act like a bigger one.
 
+<div class="gx-widget" id="gx-metab"></div>
+
 **Which drugs.** Methadone, ketamine, (and possibly the opposite effect in) certain anti-depressants. 
+
+<link rel="stylesheet" href="widgets.css">
+<script src="widgets.js" defer></script>
 
 Just super fascinating.
 
