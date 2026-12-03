@@ -15,8 +15,22 @@
 
   {{- $featured := .Resources.GetMatch "featured*" -}}
   {{- if $featured -}}
-    {{- $resized := $featured.Fit "960x540" -}}
+    {{/* Featured image spans the 1200px container, so serve widths up to 2x for retina.
+         Never upscale past the source width. */}}
+    {{- $srcset := slice -}}
+    {{- $resized := $featured -}}
+    {{- range $w := slice 800 1200 1800 2400 -}}
+      {{- if le $w $featured.Width -}}
+        {{- $img := $featured.Resize (printf "%dx q80" $w) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $w) -}}
+        {{- if eq $w 1200 }}{{ $resized = $img }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (eq $resized $featured) (gt (len $srcset) 0) -}}
+      {{- $resized = $featured.Resize "800x q80" -}}
+    {{- end -}}
     <img class="article-featured-image" src="{{ $resized.RelPermalink }}"
+         {{ with $srcset }}srcset="{{ delimit . ", " }}" sizes="(max-width: 1200px) 100vw, 1200px"{{ end }}
          width="{{ $resized.Width }}" height="{{ $resized.Height }}"
          alt="{{ .Title }}">
   {{- end -}}
