@@ -8,7 +8,7 @@ categories: []
 date: 2026-12-02
 lastmod: 2026-12-02
 featured: false
-draft: true
+draft: false
 
 image:
   caption: ""
@@ -38,7 +38,7 @@ The underlying reads are the same, but the software that looks for variants is n
 This time I wanted to learn:
 
 1. Do any of my previous conclusions change?
-2. Are there any new interesting insights that I have access to, that I didn't have before.?
+2. Are there any new interesting insights that I have access to, that I didn't have before?
 
 > Note: I help work on DRAGEN, so I am extremely biased on how awesome I think it is. Opinions here are my own.
 
@@ -46,11 +46,11 @@ This time I wanted to learn:
 
 # 🆕 What's Different This Time
 
-1. **An updated pangenome reference** - Usually when doing genomic analysis we compare a patient's genome to a "reference" genome. This reference tends to be biased to a particular population. A pangenome reference attempts to lean into the genetic diversity that already exists in the world when comparing one persons genome against a reference.
+1. **An updated pangenome reference** - Usually when doing genomic analysis we compare a patient's genome to a "reference" genome. This reference tends to be biased to a particular population. A pangenome reference attempts to lean into the genetic diversity that already exists in the world when comparing one person's genome against a reference.
 2. **More callers turned on** - Last time I ran the main callers plus HLA. This time I added the specialized ones too, including targeted callers and pharmacogenomics.
 
 The run itself took 1 hour 20 minutes on an AWS F2 instance, starting from a 67 GB BAM and realigning everything to hg38.
-For some extra context that 67 GB BAM represents all the A's G's T's and C's that make me, me.
+For some extra context that 67 GB BAM represents all the A's, G's, T's, and C's that make me, me.
 
 ```bash
 dragen \
@@ -81,7 +81,7 @@ HLA genes are how your immune system identifies self. This often goes sideways i
 
 My result from January still holds, my HLA Type is still DR4/DR13 and the same 25 T1D variants came back the same.
 
-So now lets get to some of the more interesting stuff in this round.
+So now let's get to some of the more interesting stuff in this round.
 
 ## A GLP-1 surprise
 
@@ -93,7 +93,7 @@ It turns out, I do!
 
 I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575).
 
-**What the gene does.** ARRB1 makes beta-arrestin 1. GLP-1 drugs interacts with beta-arrestin 1. 
+**What the gene does.** ARRB1 makes beta-arrestin 1. GLP-1 drugs interact with beta-arrestin 1. 
 
 **What a study found.** A [2023 study](https://doi.org/10.1016/S2213-8587(22)00340-0) (Dawed et al., Lancet Diabetes & Endocrinology) looked at 4,571 people with Type 2 Diabetes starting a GLP-1 drug. People carrying this variant had a 0.25 percentage point bigger drop in HbA1c per copy. HbA1c is a measure of average blood glucose over 3 months and these drugs typically drop that number by 1.
 
@@ -101,7 +101,7 @@ I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575
 
 **Who carries it.** This part is interesting:
 
-| Population | How common |
+| Population | Share of gene copies with the variant |
 |---|---|
 | Admixed American | 5.9% |
 | African | 0.24% |
@@ -118,7 +118,7 @@ This variant is rare in most of the world but more common in people with Indigen
 
 This is all new to me and covers how I might metabolize certain drugs based on my genes.
 
-THe liver is what breaks down and metabolizes drugs. Your genes can effect how quickly certain drugs are broken down.
+The liver is what breaks down and metabolizes drugs. Your genes can affect how quickly certain drugs are broken down.
 
 One gene variant in this area stood out: **CYP2B6**.
 

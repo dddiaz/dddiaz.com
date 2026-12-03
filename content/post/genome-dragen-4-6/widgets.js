@@ -37,14 +37,15 @@
     };
   }
 
-  // ---- 1. Who carries the variant: 1,000 people per population ----
+  // ---- 1. Who carries the variant: 1,000 gene copies per population ----
   function carriers(root) {
-    // Allele frequencies from gnomAD for rs140226575. A person is a
-    // carrier if either of their two copies has it: 1 - (1 - p)^2.
+    // Allele frequencies from gnomAD for rs140226575, matching the table
+    // in the post. Each dot is one copy of the gene, so the number of lit
+    // dots is the allele frequency itself.
     var pops = [
       { name: "Admixed American", p: 0.059 },
       { name: "African", p: 0.0024 },
-      { name: "European (non-Finnish)", p: 0.00018 },
+      { name: "European (non-Finnish)", p: 0.0002 },
       { name: "East or South Asian", p: 0 },
     ];
     var COLS = 50,
@@ -52,7 +53,7 @@
       N = COLS * ROWS;
 
     root.appendChild(
-      el("p", { class: "gx-title" }, "Out of 1,000 people, how many carry it?")
+      el("p", { class: "gx-title" }, "Out of 1,000 copies of the gene, how many have the variant?")
     );
     var svg = el("svg", {
       viewBox: "0 0 " + COLS * 10 + " " + ROWS * 10,
@@ -91,8 +92,11 @@
       }),
       function (i) {
         var pop = pops[i];
-        var rate = 1 - Math.pow(1 - pop.p, 2);
+        var rate = pop.p;
         var lit = Math.round(rate * N);
+        // Everyone has two copies, so the share of people with at least
+        // one variant copy is 1 - (1 - p)^2, roughly double.
+        var people = 1 - Math.pow(1 - rate, 2);
         order.forEach(function (idx, rank) {
           dots[idx].classList.toggle("on", rank < lit);
         });
@@ -101,16 +105,19 @@
           msg = "Essentially <strong>nobody</strong>: it has not been seen.";
         } else if (lit === 0) {
           msg =
-            "<strong>Fewer than 1</strong> in 1,000 (about 1 in " +
+            "<strong>Fewer than 1</strong> in 1,000 copies (about 1 in " +
             (Math.round(1 / rate / 100) * 100).toLocaleString() +
-            " people).";
+            "). That works out to about 1 in " +
+            (Math.round(1 / people / 100) * 100).toLocaleString() +
+            " people carrying it.";
         } else {
           msg =
             "About <strong>" +
             lit +
-            "</strong> in 1,000 (roughly 1 in " +
-            Math.round(1 / rate) +
-            " people).";
+            "</strong> in 1,000 copies. Since everyone has two copies, " +
+            "about 1 in " +
+            Math.round(1 / people) +
+            " people carry at least one.";
         }
         readout.innerHTML = pop.name + ": " + msg;
         svg.setAttribute("aria-label", readout.textContent);
@@ -122,8 +129,9 @@
       el(
         "p",
         { class: "gx-note" },
-        "Each dot is one person. Estimated from gnomAD frequencies; " +
-          "a carrier has the variant on at least one of their two copies."
+        "Each dot is one copy of the ARRB1 gene. Frequencies from gnomAD. " +
+          "Everyone has two copies, so the share of people who carry the " +
+          "variant is roughly double the share of copies."
       )
     );
     start();
