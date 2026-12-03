@@ -129,267 +129,161 @@
     start();
   }
 
-  // ---- 2. Fast vs slow enzyme: drug level over time ----
-  function simulate(mode, k) {
-    // Simple illustrative model, not real drug data.
-    var dt = 0.05,
-      gut = 1,
-      drug = 0,
-      active = 0,
-      out = [];
-    for (var t = 0; t <= 24; t += dt) {
-      var absorbed = 1.2 * gut * dt;
-      gut -= absorbed;
-      if (mode === 0) {
-        drug += absorbed - k * drug * dt;
-        out.push(drug);
-      } else {
-        var made = k * drug * dt;
-        drug += absorbed - made - 0.15 * drug * dt;
-        active += made - 0.3 * active * dt;
-        out.push(active);
-      }
-    }
-    return out;
+  // Shared: a labelled horizontal bar row.
+  function barRow(parent, label) {
+    var row = el("div", { class: "gx-row" });
+    var track = el("div", { class: "gx-track" });
+    var value = el("span", { class: "gx-value" });
+    row.appendChild(el("span", { class: "gx-rowlabel" }, label));
+    row.appendChild(track);
+    row.appendChild(value);
+    parent.appendChild(row);
+    return { track: track, value: value };
   }
 
+  // ---- 2. Slow enzyme: how much of a dose is left over time ----
   function metab(root) {
-    var W = 520,
-      H = 230,
-      L = 34,
-      B = 30,
-      T = 12,
-      R = 10;
-    var modes = [
-      {
-        label: "A drug the enzyme breaks down",
-        y: "Drug in the body",
-        text:
-          "With the <strong>slow version</strong>, the drug climbs higher " +
-          "and hangs around much longer from the same dose.",
-      },
-      {
-        label: "A drug the enzyme has to switch on",
-        y: "Active form in the body",
-        text:
-          "With the <strong>slow version</strong>, less of the working " +
-          "form ever gets made, so the same dose does less.",
-      },
-    ];
+    // Illustrative half-lives in hours, not real drug data.
+    var HALF = { typical: 4, slow: 12 },
+      HOURS = 24;
     root.appendChild(
-      el("p", { class: "gx-title" }, "Same dose, two different enzymes")
+      el("p", { class: "gx-title" }, "Same dose. How much is still in the body?")
     );
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
-    svg.appendChild(
-      el("path", {
-        class: "gx-axis",
-        d: "M" + L + " " + T + "V" + (H - B) + "H" + (W - R),
-      })
-    );
-    svg.appendChild(
-      el(
-        "text",
-        { class: "gx-label", x: W - R, y: H - 8, "text-anchor": "end" },
-        "Time after taking a dose →"
-      )
-    );
-    var yLabel = el("text", {
-      class: "gx-label",
-      x: 12,
-      y: H - B,
-      transform: "rotate(-90 12 " + (H - B) + ")",
-    });
-    svg.appendChild(yLabel);
-    var lines = ["gx-normal", "gx-slow"].map(function (cls) {
-      var p = el("path", { class: "gx-line " + cls, pathLength: 1 });
-      svg.appendChild(p);
-      return p;
-    });
-    var tags = [
-      ["gx-fill-normal", "Typical enzyme"],
-      ["gx-fill-slow", "Slow enzyme (mine)"],
-    ].map(function (d) {
-      var t = el("text", { class: "gx-text " + d[0] }, d[1]);
-      svg.appendChild(t);
-      return t;
-    });
-    var readout = el("p", { class: "gx-readout", "aria-live": "polite" });
-    var current = 0;
-
-    function draw(i) {
-      current = i;
-      var series = [simulate(i, 0.35), simulate(i, 0.1)];
-      var max = Math.max.apply(null, series[0].concat(series[1])) * 1.08;
-      series.forEach(function (s, n) {
-        var d = "",
-          peak = 0;
-        s.forEach(function (v, idx) {
-          var x = L + (idx / (s.length - 1)) * (W - L - R);
-          var y = H - B - (v / max) * (H - B - T);
-          d += (idx ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
-          if (v > s[peak]) peak = idx;
-        });
-        var line = lines[n];
-        line.classList.remove("draw");
-        line.setAttribute("d", d);
-        var px = L + (peak / (s.length - 1)) * (W - L - R);
-        var py = H - B - (s[peak] / max) * (H - B - T);
-        tags[n].setAttribute("x", Math.min(px + 40, W - 150));
-        tags[n].setAttribute("y", Math.max(py + (n ? -8 : 34), T + 12));
-      });
-      yLabel.textContent = modes[i].y + " →";
-      readout.innerHTML = modes[i].text;
-      svg.setAttribute("aria-label", readout.textContent);
-      // Force a reflow so the draw animation restarts.
-      void svg.getBoundingClientRect();
-      lines.forEach(function (l) {
-        l.classList.add("draw");
-      });
-    }
-
-    var start = buttons(
-      root,
-      modes.map(function (m) {
-        return m.label;
-      }),
-      draw
-    );
-    var replay = el("button", { type: "button", class: "gx-btn" }, "Replay");
-    replay.addEventListener("click", function () {
-      draw(current);
-    });
-    root.lastChild.appendChild(replay);
-    root.appendChild(svg);
-    root.appendChild(readout);
-    root.appendChild(
-      el(
-        "p",
-        { class: "gx-note" },
-        "Illustration only. The curves show the idea, not measurements " +
-          "of any real drug or of me."
-      )
-    );
-    start();
-  }
-
-  // ---- 3. HbA1c: typical response vs with the variant ----
-  function hba1c(root) {
-    var W = 520,
-      H = 150,
-      L = 20,
-      R = 20,
-      LO = 5,
-      HI = 11;
-    var copies = 1;
-    root.appendChild(
-      el("p", { class: "gx-title" }, "What a 0.25 point difference looks like")
-    );
-    var row = el("div", { class: "gx-controls" });
-    var id = "gx-hba1c-start";
-    row.appendChild(el("label", { for: id }, "Starting HbA1c"));
+    var controls = el("div", { class: "gx-controls" });
+    var play = el("button", { type: "button", class: "gx-btn" }, "▶ Play");
+    var id = "gx-metab-time";
+    var clock = el("label", { for: id, class: "gx-clock" });
     var slider = el("input", {
       type: "range",
       id: id,
-      min: 7,
-      max: 11,
-      step: 0.1,
-      value: 8.5,
+      min: 0,
+      max: HOURS,
+      step: 0.25,
+      value: 12,
     });
-    row.appendChild(slider);
-    root.appendChild(row);
+    controls.appendChild(play);
+    controls.appendChild(clock);
+    controls.appendChild(slider);
+    root.appendChild(controls);
 
-    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img" });
-    function x(v) {
-      return L + ((v - LO) / (HI - LO)) * (W - L - R);
-    }
-    svg.appendChild(
-      el("line", { class: "gx-axis", x1: L, x2: W - R, y1: H - 28, y2: H - 28 })
-    );
-    for (var v = LO; v <= HI; v++) {
-      svg.appendChild(
-        el("line", {
-          class: "gx-axis",
-          x1: x(v),
-          x2: x(v),
-          y1: H - 28,
-          y2: H - 23,
-        })
-      );
-      svg.appendChild(
-        el(
-          "text",
-          { class: "gx-label", x: x(v), y: H - 8, "text-anchor": "middle" },
-          v + "%"
-        )
-      );
-    }
-    var marks = [
-      ["gx-fill-dim", 24],
-      ["gx-fill-normal", 58],
-      ["gx-fill-slow", 92],
+    var rows = [
+      ["Typical enzyme", "gx-bg-normal", HALF.typical],
+      ["Slow enzyme (me)", "gx-bg-slow", HALF.slow],
     ].map(function (d) {
-      var dot = el("circle", { class: d[0], cy: d[1], r: 7 });
-      var label = el("text", { class: "gx-text", y: d[1] + 4 });
-      svg.appendChild(dot);
-      svg.appendChild(label);
-      return { dot: dot, label: label };
+      var r = barRow(root, d[0]);
+      r.fill = el("div", { class: "gx-fill " + d[1] });
+      r.track.appendChild(r.fill);
+      r.half = d[2];
+      return r;
     });
-    var readout = el("p", { class: "gx-readout", "aria-live": "polite" });
-
-    function update() {
-      var start = parseFloat(slider.value);
-      var typical = start - 1;
-      var variant = typical - 0.25 * copies;
-      var rows = [
-        [start, "Before: " + start.toFixed(1) + "%"],
-        [typical, "Typical response: " + typical.toFixed(1) + "%"],
-        [
-          variant,
-          "With " +
-            copies +
-            (copies === 1 ? " copy" : " copies") +
-            " of the variant: " +
-            variant.toFixed(2) +
-            "%",
-        ],
-      ];
-      rows.forEach(function (r, i) {
-        marks[i].dot.setAttribute("cx", x(r[0]));
-        var right = x(r[0]) < W * 0.5;
-        marks[i].label.setAttribute("x", x(r[0]) + (right ? 14 : -14));
-        marks[i].label.setAttribute("text-anchor", right ? "start" : "end");
-        marks[i].label.textContent = r[1];
-      });
-      readout.innerHTML =
-        "Starting at " +
-        start.toFixed(1) +
-        "%, the average person in the study would land near " +
-        typical.toFixed(1) +
-        "%. Carriers averaged <strong>" +
-        (0.25 * copies).toFixed(2) +
-        " points lower</strong>, near " +
-        variant.toFixed(2) +
-        "%.";
-      svg.setAttribute("aria-label", readout.textContent);
-    }
-    slider.addEventListener("input", update);
-    var start = buttons(
-      root,
-      ["One copy (me)", "Two copies"],
-      function (i) {
-        copies = i + 1;
-        update();
-      }
-    );
-    root.appendChild(svg);
+    var readout = el("p", { class: "gx-readout", "aria-live": "off" });
     root.appendChild(readout);
     root.appendChild(
       el(
         "p",
         { class: "gx-note" },
-        "Illustration of study averages in Type 2 Diabetes (Dawed et al., " +
-          "2023), assuming a typical 1 point drop. Not a prediction for " +
-          "any one person, including me."
+        "Illustration only. The speeds are made up to show the idea; " +
+          "they are not measurements of any real drug or of me."
+      )
+    );
+
+    function left(half, t) {
+      return Math.round(100 * Math.pow(0.5, t / half));
+    }
+    function show(t) {
+      var pct = rows.map(function (r) {
+        var p = left(r.half, t);
+        r.fill.style.width = p + "%";
+        r.value.textContent = p + "% left";
+        return p;
+      });
+      var h = Math.round(t);
+      clock.textContent = h + (h === 1 ? " hour" : " hours") + " after the dose";
+      readout.innerHTML =
+        t < 0.5
+          ? "Both start with the full dose."
+          : "With a typical enzyme, " +
+            pct[0] +
+            "% of the dose is left. With the slow enzyme, <strong>" +
+            pct[1] +
+            "%</strong> is still there.";
+    }
+
+    var frame = null;
+    function stop() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = null;
+      play.textContent = "▶ Play";
+    }
+    play.addEventListener("click", function () {
+      if (frame) return stop();
+      var t0 = null,
+        DURATION = 7000;
+      play.textContent = "❚❚ Pause";
+      function tick(now) {
+        if (t0 === null) t0 = now;
+        var t = Math.min(((now - t0) / DURATION) * HOURS, HOURS);
+        slider.value = t;
+        show(t);
+        if (t < HOURS) frame = requestAnimationFrame(tick);
+        else stop();
+      }
+      frame = requestAnimationFrame(tick);
+    });
+    slider.addEventListener("input", function () {
+      stop();
+      show(parseFloat(slider.value));
+    });
+    show(12);
+  }
+
+  // ---- 3. HbA1c: typical drop vs with the variant ----
+  function hba1c(root) {
+    var TYPICAL = 1,
+      PER_COPY = 0.25,
+      SCALE = 1.6;
+    root.appendChild(
+      el("p", { class: "gx-title" }, "How much extra effect is that?")
+    );
+    var typical = barRow(root, "Typical person");
+    var carrier = barRow(root, "With the variant");
+    function seg(row, cls) {
+      var s = el("div", { class: "gx-fill gx-animate " + cls });
+      row.track.appendChild(s);
+      return s;
+    }
+    seg(typical, "gx-bg-normal").style.width = (TYPICAL / SCALE) * 100 + "%";
+    typical.value.textContent = "−" + TYPICAL.toFixed(2);
+    seg(carrier, "gx-bg-normal").style.width = (TYPICAL / SCALE) * 100 + "%";
+    var extra = seg(carrier, "gx-bg-slow");
+    var readout = el("p", { class: "gx-readout", "aria-live": "polite" });
+
+    var start = buttons(
+      root,
+      ["No copies", "One copy (me)", "Two copies"],
+      function (copies) {
+        var more = PER_COPY * copies;
+        extra.style.width = (more / SCALE) * 100 + "%";
+        carrier.value.textContent = "−" + (TYPICAL + more).toFixed(2);
+        readout.innerHTML = copies
+          ? "An extra <strong>" +
+            more.toFixed(2) +
+            " points</strong>, about " +
+            Math.round((more / TYPICAL) * 100) +
+            "% more effect than typical."
+          : "No copies of the variant: the typical response.";
+      },
+      1
+    );
+    root.appendChild(readout);
+    root.appendChild(
+      el(
+        "p",
+        { class: "gx-note" },
+        "Bars show the drop in HbA1c (percentage points) after starting " +
+          "a GLP-1 drug. Study averages in Type 2 Diabetes (Dawed et al., " +
+          "2023), assuming a typical drop of 1 point. Not a prediction " +
+          "for any one person, including me."
       )
     );
     start();
