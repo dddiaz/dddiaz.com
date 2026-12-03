@@ -137,18 +137,8 @@ Just super fascinating.
 
 ---
 
-# ⚠️ Limitations & Disclaimer
+# 📝 Notes
 
-- This is a personal experiment, not medical advice.
-
----
-
-# 🚀 What's Next
-
-- Run on the next version of DRAGEN when it comes out.
-
----
-
-# 🤖 Use of AI
-
-I used Claude Code to help run this analysis, and edit this post.
+- **Not medical advice.** This is a personal experiment.
+- **What's next.** Run it again on the next version of DRAGEN when it comes out.
+- **Use of AI.** I used Claude Code to help run this analysis and edit this post.
