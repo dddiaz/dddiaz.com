@@ -95,7 +95,7 @@ I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575
 
 **What the gene does.** ARRB1 makes beta-arrestin 1, a protein that helps dial back the GLP-1 receptor after a GLP-1 drug binds to it. A variant here can change how long that signal stays active.
 
-**What a study found.** A [2023 study](https://doi.org/10.1016/S2213-8587(22)00340-0) (Dawed et al., Lancet Diabetes & Endocrinology) looked at 4,571 people with Type 2 Diabetes starting a GLP-1 drug. People carrying this variant had a 0.25 percentage point bigger drop in HbA1c per copy. HbA1c is a measure of average blood glucose over 3 months, and these drugs typically drop that number by about 1 percentage point.
+**What a study found.** A [2023 study](https://doi.org/10.1016/S2213-8587(22)00340-0) (Dawed et al., Lancet Diabetes & Endocrinology) looked at 4,571 people with Type 2 Diabetes starting a GLP-1 drug. HbA1c is reported as a percentage that reflects average blood glucose over 3 months (for example, 8.0% down to 7.0%). GLP-1 drugs typically drop it by about 1 percentage point, and people carrying this variant saw an extra 0.25 percentage point drop per copy.
 
 <div class="gx-widget" id="gx-hba1c"></div>
 

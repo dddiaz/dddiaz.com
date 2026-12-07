@@ -102,7 +102,7 @@
         });
         var msg;
         if (rate === 0) {
-          msg = "Essentially <strong>nobody</strong>: it has not been seen.";
+          msg = "Essentially <strong>nobody</strong>: it is absent in this dataset.";
         } else if (lit === 0) {
           msg =
             "<strong>Fewer than 1</strong> in 1,000 copies (about 1 in " +
@@ -129,7 +129,7 @@
       el(
         "p",
         { class: "gx-note" },
-        "Each dot is one copy of the ARRB1 gene. Frequencies from gnomAD. " +
+        "Each dot is one copy of the ARRB1 gene. Frequencies from gnomAD genomes. " +
           "Everyone has two copies, so the share of people who carry the " +
           "variant is roughly double the share of copies."
       )
@@ -276,7 +276,7 @@
         readout.innerHTML = copies
           ? "An extra <strong>" +
             more.toFixed(2) +
-            " points</strong>, about " +
+            " percentage points</strong>, about " +
             Math.round((more / TYPICAL) * 100) +
             "% more effect than typical."
           : "No copies of the variant: the typical response.";
@@ -290,7 +290,7 @@
         { class: "gx-note" },
         "Bars show the drop in HbA1c (percentage points) after starting " +
           "a GLP-1 drug. Study averages in Type 2 Diabetes (Dawed et al., " +
-          "2023), assuming a typical drop of 1 point. Not a prediction " +
+          "2023), assuming a typical drop of 1 percentage point. Not a prediction " +
           "for any one person, including me."
       )
     );
