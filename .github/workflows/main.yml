@@ -13,6 +13,13 @@ on:
       - '.gitignore'
       - 'LICENSE.md'
       - '.github/**'
+  workflow_dispatch:
+
+# Required for GitHub OIDC: lets the job request a signed identity token,
+# which AWS exchanges for short-lived credentials (no stored access keys).
+permissions:
+  id-token: write
+  contents: read
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -29,8 +36,7 @@ jobs:
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        role-to-assume: arn:aws:iam::100835016093:role/dddiaz-com-deploy
         aws-region: us-east-1
 
     - name: Hugo Setup
