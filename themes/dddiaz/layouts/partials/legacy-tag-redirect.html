@@ -1,0 +1,12 @@
+{{- /*
+  Tag pages used to live at /tags/<slug>/ before the permalinks config moved
+  them to /tag/<slug>/. Old bookmarks and search results still use the old
+  path, so publish a small redirect page there for every tag. Hugo aliases
+  can't do this because taxonomy terms have no front matter to put them in.
+*/ -}}
+{{- if and (eq .Kind "term") (eq .Data.Plural "tags") -}}
+  {{- $target := .Permalink -}}
+  {{- $html := printf `<!doctype html><html lang=en><head><title>%s</title><link rel=canonical href="%s"><meta name=robots content=noindex><meta charset=utf-8><meta http-equiv=refresh content="0; url=%s"></head></html>` $target $target $target -}}
+  {{- $stub := resources.FromString (printf "tags/%s/index.html" (path.Base .RelPermalink)) $html -}}
+  {{- $stub.Publish -}}
+{{- end -}}

@@ -11,6 +11,7 @@ date: 2021-07-16T17:39:24-07:00
 lastmod: 2021-07-16T17:39:24-07:00
 featured: false
 draft: false
+aliases: ["/post/afrezza-3dprint/"]
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.

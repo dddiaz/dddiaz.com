@@ -171,7 +171,7 @@ They inspire me!
 Hope you learned a bit about me, and my Diabetes. If you made it this far, thank you :)
 
 #### P.S
-I have some other cool posts about diabetes you may like [here](https://dddiaz.com/tags/diabetes/)
+I have some other cool posts about diabetes you may like [here](/tag/diabetes/)
 I have everything from converting glucose numbers to sound, to doing machine learning on my blood sugar to predict when I exercised.
 
 #### P.P.S

@@ -33,7 +33,7 @@ and talk about some of my goals and the cool stuff that resonated with me.
 
 ## Goal Board 🥅
 As a quick reminder, at the beginning of the year, I like to create a list of goals for myself 
-(You can see last year's review here: https://dddiaz.com/post/goals-2021-review/). 
+(You can see last year's review here: [2021 Year In Review](/post/goals-2021-review/)). 
 At a high level, it looks something like this:
 ```text
 1. Love

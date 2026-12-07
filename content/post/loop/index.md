@@ -32,7 +32,7 @@ projects: []
 
 I have had Type 1 Diabetes for over 25 years and today on World Diabetes Day I want to celebrate the most impactful open source project I have ever used. Before I can talk about that though, I have to set the stage for a moment.
 
-Type 1 Diabetes is an auto-immune disease that can not be prevented and has no cure. The immune system kills the insulin producing beta cells in your pancreas, meaning you have to manually inject Insulin for the rest of your life. Insulin is required to take the energy in the food you eat, and move it across the cell membrane so your cells can use it. Without Insulin, you will die. I wrote a blog post a couple years ago about all the technology I use to help me manage this chronic illness (https://dddiaz.com/post/ndam2021/), and this post will be an update to that.
+Type 1 Diabetes is an auto-immune disease that can not be prevented and has no cure. The immune system kills the insulin producing beta cells in your pancreas, meaning you have to manually inject Insulin for the rest of your life. Insulin is required to take the energy in the food you eat, and move it across the cell membrane so your cells can use it. Without Insulin, you will die. I wrote a blog post a couple years ago about all the technology I use to help me manage this chronic illness ([National Diabetes Awareness Month 2021](/post/ndam2021/)), and this post will be an update to that.
 
 Also, I would be remiss if on world diabetes day, I did not mention the early symptoms of Type 1 Diabetes, so YOU can potentially identify them early: 
 
