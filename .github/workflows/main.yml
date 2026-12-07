@@ -57,7 +57,6 @@ jobs:
         test -f public/index.html || { echo "❌ FAIL: index.html not found"; exit 1; }
         test -f public/sitemap.xml || { echo "❌ FAIL: sitemap.xml not found"; exit 1; }
         test -f public/robots.txt || { echo "❌ FAIL: robots.txt not found"; exit 1; }
-        test -f public/_headers || { echo "❌ FAIL: _headers not found"; exit 1; }
         test -f public/_redirects || { echo "❌ FAIL: _redirects not found"; exit 1; }
         test -f public/js/bg.js || { echo "❌ FAIL: bg.js not found"; exit 1; }
         echo "✅ All critical files present"
@@ -87,19 +86,10 @@ jobs:
         fi
         echo "✅ bg.js script tag present"
 
-        # Test 4: Verify security headers are configured
-        echo "🔒 Checking security headers..."
-        if ! grep -q 'X-XSS-Protection' public/_headers; then
-          echo "❌ FAIL: XSS Protection header not found"
-          exit 1
-        fi
-        if ! grep -q 'Strict-Transport-Security' public/_headers; then
-          echo "❌ FAIL: HSTS header not found"
-          exit 1
-        fi
-        echo "✅ Security headers configured"
+        # Security headers are set by a CloudFront response headers policy
+        # (dddiaz-com-security-headers), not a file; checked post-deploy.
 
-        # Test 5: Verify SEO metadata
+        # Test 4: Verify SEO metadata
         echo "🔍 Checking SEO metadata..."
         if ! grep -q 'application/ld+json' public/index.html; then
           echo "❌ FAIL: JSON-LD structured data not found"
@@ -107,7 +97,7 @@ jobs:
         fi
         echo "✅ SEO metadata present"
 
-        # Test 6: Count total pages built
+        # Test 5: Count total pages built
         TOTAL_PAGES=$(find public -name "*.html" | wc -l)
         echo "📊 Built $TOTAL_PAGES HTML pages"
         if [ "$TOTAL_PAGES" -lt 50 ]; then
@@ -196,6 +186,17 @@ jobs:
           exit 1
         fi
         echo "✅ SEO metadata present on live site"
+
+        # Test 8: Verify security headers (CloudFront response headers policy)
+        echo "🔒 Checking security headers on live site..."
+        HEADERS=$(curl -sI "$SITE_URL/")
+        for H in strict-transport-security x-content-type-options x-frame-options referrer-policy permissions-policy; do
+          if ! echo "$HEADERS" | grep -qi "^$H:"; then
+            echo "❌ FAIL: $H header missing from live response"
+            exit 1
+          fi
+        done
+        echo "✅ Security headers present on live site"
 
         echo ""
         echo "✅ All post-deployment tests passed!"

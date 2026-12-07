@@ -53,7 +53,7 @@ cd content/post/my-post-name/
   - `menus.yaml` - Navigation structure
   - `module.yaml` - Single import: `path: dddiaz`
 - `themes/dddiaz/` - Custom minimal theme (see Theme Architecture below)
-- `static/` - Static assets (images, JS, `_headers`, `_redirects`)
+- `static/` - Static assets (images, JS, `_redirects`)
 - `public/` - Generated site output (build artifact)
 
 ### Theme Architecture (`themes/dddiaz/`)
@@ -110,7 +110,7 @@ The homepage (`content/_index.md`) uses `type: landing` with a `sections` array.
 - **Glucose widget**: `themes/dddiaz/layouts/partials/blocks/glucose.html` + `static/js/bg.js`
   - CI tests verify: `id=glucose`, `id=glucose-text`, `Blood Glucose Stats` text, `<script src=/js/bg.js></script>`
 - **Dark mode**: CSS custom properties via `[data-theme="dark"]`, toggle in `theme.js`
-- **Security headers**: `static/_headers` (static file, not generated)
+- **Security headers**: CloudFront response headers policy `dddiaz-com-security-headers` (HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy), managed in AWS, not in this repo. CloudFront ignores Netlify-style `_headers` files.
 - **SEO**: JSON-LD structured data, OG tags, Twitter cards, canonical URLs
 
 ### Styling
