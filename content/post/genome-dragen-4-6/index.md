@@ -87,15 +87,15 @@ So now let's get to some of the more interesting stuff in this round.
 
 GLP-1 drugs like Ozempic and Mounjaro are in the zeitgeist right now for weight loss, but something you might not know is that they are showing some very positive effects for people with Type 1 Diabetes in regard to insulin sensitivity.
 
-As GLP-1s become more and more common for people with Type 1, I thought it might be useful to see if I have any variants that might interact with it.
+As GLP-1s become more and more common for people with Type 1, I thought it might be useful to see if I have any variants that might interact with them.
 
 It turns out, I do!
 
 I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575).
 
-**What the gene does.** ARRB1 makes beta-arrestin 1. GLP-1 drugs interact with beta-arrestin 1. 
+**What the gene does.** ARRB1 makes beta-arrestin 1, a protein that helps dial back the GLP-1 receptor after a GLP-1 drug binds to it. A variant here can change how long that signal stays active.
 
-**What a study found.** A [2023 study](https://doi.org/10.1016/S2213-8587(22)00340-0) (Dawed et al., Lancet Diabetes & Endocrinology) looked at 4,571 people with Type 2 Diabetes starting a GLP-1 drug. People carrying this variant had a 0.25 percentage point bigger drop in HbA1c per copy. HbA1c is a measure of average blood glucose over 3 months and these drugs typically drop that number by 1.
+**What a study found.** A [2023 study](https://doi.org/10.1016/S2213-8587(22)00340-0) (Dawed et al., Lancet Diabetes & Endocrinology) looked at 4,571 people with Type 2 Diabetes starting a GLP-1 drug. People carrying this variant had a 0.25 percentage point bigger drop in HbA1c per copy. HbA1c is a measure of average blood glucose over 3 months, and these drugs typically drop that number by about 1 percentage point.
 
 <div class="gx-widget" id="gx-hba1c"></div>
 
@@ -112,7 +112,7 @@ I carry one copy of a variant in a gene called **ARRB1** (Thr370Met, rs140226575
 
 This variant is rare in most of the world but more common in people with Indigenous American ancestry, including Hispanic and Latino populations. It is also another reminder that drug-response research done mostly in European populations can completely miss variants like this one. Another reason I am proud to have [participated in a few clinical trials](/post/clinical-trial-1/).
 
-**Disclaimer Alert.** It is only one study, in Type 2 Diabetes. I have Type 1 Diabetes. So not exactly the same, but worth keeping an eye on.
+**Disclaimer Alert.** It is only one study, in Type 2 Diabetes (where much of the effect is tied to insulin secretion). I have Type 1 Diabetes, so it may not work the same way for me. Still worth keeping an eye on.
 
 ## Pharmacogenomics
 
@@ -120,7 +120,7 @@ This is all new to me and covers how I might metabolize certain drugs based on m
 
 The liver is what breaks down and metabolizes drugs. Your genes can affect how quickly certain drugs are broken down.
 
-One gene variant in this area stood out: **CYP2B6**.
+One gene in this area stood out: **CYP2B6**.
 
 **My result.** I am a "poor metabolizer" for CYP2B6. 
 
@@ -128,12 +128,12 @@ One gene variant in this area stood out: **CYP2B6**.
 
 <div class="gx-widget" id="gx-metab"></div>
 
-**Which drugs.** Methadone, ketamine, (and possibly the opposite effect in) certain anti-depressants. 
+**Which drugs.** Clinical guidelines flag drugs like sertraline (an antidepressant) and efavirenz (an HIV medication) for CYP2B6 poor metabolizers. The same enzyme also processes methadone, ketamine, and bupropion. In bupropion's case it helps activate the drug, so a slower enzyme can work in the opposite direction, though clinical evidence on dosing changes is still mixed.
 
 <link rel="stylesheet" href="widgets.css">
 <script src="widgets.js" defer></script>
 
-Just super fascinating.
+It's wild that this kind of drug-response info has been sitting in my genome the whole time, just waiting for better callers to surface it.
 
 ---
 
