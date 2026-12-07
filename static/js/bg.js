@@ -30,7 +30,11 @@ class GlucoseWidget {
     }
 
     start() {
-        console.log('Glucose widget starting...');
+        // The script is loaded site-wide, but only the homepage has the ring.
+        // Skip the API call on pages without the widget.
+        if (!document.querySelector('.donut') && !document.getElementById('glucose-text')) {
+            return;
+        }
 
         // Show initial empty state, unless a reading already arrived
         // (fast API responses beat this timer; piling almost-empty on top
@@ -68,7 +72,6 @@ class GlucoseWidget {
         const timestamp = new Date(data.date);
         const stale = data.stale;
 
-        console.log('Displaying glucose data:', { statusText, direction, stale });
         track('glucose_loaded', { status: statusText, stale: !!stale });
 
         // Update text display (now uses pre-computed values from API)
@@ -83,7 +86,6 @@ class GlucoseWidget {
 
     updateDonutVisualization(statusText) {
         const donut = document.querySelector('.donut');
-        console.log('Updating donut for status:', statusText, 'Element found:', !!donut);
 
         if (!donut) return;
 
@@ -94,7 +96,6 @@ class GlucoseWidget {
         let newClass = this.getDonutClassFromStatus(statusText);
 
         donut.classList.add(newClass);
-        console.log('Applied class:', newClass, 'Final className:', donut.className);
     }
 
     getDonutClassFromStatus(statusText) {
