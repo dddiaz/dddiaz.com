@@ -150,6 +150,7 @@ When making changes that need to be deployed:
 
 ## Development Tips
 - All posts require `featured.png` or `featured.jpg` image
+- **Never publish images with fine-grained GPS metadata.** Phone photos embed exact coordinates in EXIF/XMP, and Hugo serves originals untouched. Before committing any new image, check it (`mdls -raw -name kMDItemLatitude <file>` should print `(null)`) and strip location data losslessly if present (e.g. `exiftool -gps:all= -xmp:geotag= -overwrite_original <file>`)
 - Edit theme directly in `themes/dddiaz/` — no separate override layer needed
 - CSS changes go in `themes/dddiaz/assets/css/main.css`
 - New homepage sections: add block partial + entry in `content/_index.md` sections array
