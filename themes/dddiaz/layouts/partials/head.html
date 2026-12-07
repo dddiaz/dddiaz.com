@@ -19,10 +19,10 @@
   <link rel="preload" href="{{ $hero.RelPermalink }}" as="image" type="image/webp" fetchpriority="high">
 {{- end -}}
 
-{{/* RSS */}}
-{{ with .OutputFormats.Get "RSS" }}
+{{/* RSS: advertise the posts-only feed site-wide (the home feed mixes in projects) */}}
+{{ with site.GetPage "/post" }}{{ with .OutputFormats.Get "RSS" }}
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
-{{ end }}
+{{ end }}{{ end }}
 
 {{/* Favicon */}}
 {{ $icon := resources.Get "media/icon.png" }}

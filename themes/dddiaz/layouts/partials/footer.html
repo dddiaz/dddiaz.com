@@ -1,5 +1,9 @@
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; {{ now.Year }} Daniel Diaz.</p>
+    <p>&copy; {{ now.Year }} Daniel Diaz.
+    {{- with site.GetPage "/post" }}{{ with .OutputFormats.Get "RSS" }}
+      <a class="footer-rss" href="{{ .RelPermalink }}" title="Subscribe via RSS">{{ partial "icons/rss.svg" . }}RSS</a>
+    {{- end }}{{ end }}
+    </p>
   </div>
 </footer>
