@@ -10,7 +10,6 @@
       metric_id: metric.id,
       metric_value: metric.value,
       metric_rating: metric.rating, // good | needs-improvement | poor
-      non_interaction: true,
     });
   }
 
