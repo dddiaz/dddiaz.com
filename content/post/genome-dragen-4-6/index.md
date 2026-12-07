@@ -133,7 +133,7 @@ One gene in this area stood out: **CYP2B6**.
 <link rel="stylesheet" href="widgets.css">
 <script src="widgets.js" defer></script>
 
-It's wild that this kind of drug-response info has been sitting in my genome the whole time, just waiting for better callers to surface it.
+It is super interesting that this drug response information exists in my genome, yet that is rarely a part of the prescribing discussion. It is actually exciting to think that as we move closer to personalized medicine and genomics becoming more standard, this kind of data can help doctors make more informed decisions in the future.
 
 ---
 
