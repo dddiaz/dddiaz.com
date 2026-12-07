@@ -1,0 +1,28 @@
+{{- /* llms.txt (https://llmstxt.org): a Markdown index of the site for LLMs and agents. */ -}}
+{{- $author := site.GetPage "/authors/admin" -}}
+{{- $socialNames := dict "github" "GitHub" "linkedin" "LinkedIn" "at" "Bluesky" -}}
+# {{ with $author }}{{ .Title }}{{ else }}{{ site.Title }}{{ end }}
+
+> {{ site.Params.marketing.seo.description }}
+
+{{ with $author }}{{ .RawContent | strings.TrimSpace }}
+
+{{ with .Params.interests }}Interests: {{ delimit . ", " }}.
+{{ end }}{{ end }}
+## Posts
+{{ range (where site.RegularPages "Section" "post").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with or .Params.summary (.Summary | plainify | truncate 160) }}: {{ . | strings.TrimSpace }}{{ end }}
+{{- end }}
+
+## Projects
+{{ range (where site.RegularPages "Section" "project").ByDate.Reverse }}
+- [{{ .Title }}]({{ with .Params.external_link }}{{ . | absURL }}{{ else }}{{ .Permalink }}{{ end }}){{ with .Params.summary }}: {{ . }}{{ end }}
+{{- end }}
+
+## Optional
+
+- [RSS feed]({{ "index.xml" | absURL }}): Post feed
+- [Sitemap]({{ "sitemap.xml" | absURL }})
+{{- with $author }}{{ range .Params.social }}{{ if hasPrefix .link "http" }}
+- [{{ index $socialNames .icon | default (.icon | title) }}]({{ .link }})
+{{- end }}{{ end }}{{ end }}

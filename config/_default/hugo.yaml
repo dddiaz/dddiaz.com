@@ -27,8 +27,14 @@ permalinks:
   tags: '/tag/:slug/'
   categories: '/category/:slug/'
 disableAliases: true
+outputFormats:
+  llms:
+    baseName: llms
+    mediaType: text/plain
+    isPlainText: true
+    notAlternative: true
 outputs:
-  home: [HTML, RSS]
+  home: [HTML, RSS, llms]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos

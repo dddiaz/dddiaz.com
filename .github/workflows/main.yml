@@ -59,6 +59,8 @@ jobs:
         test -f public/robots.txt || { echo "❌ FAIL: robots.txt not found"; exit 1; }
         test -f public/_redirects || { echo "❌ FAIL: _redirects not found"; exit 1; }
         test -f public/js/bg.js || { echo "❌ FAIL: bg.js not found"; exit 1; }
+        test -s public/llms.txt || { echo "❌ FAIL: llms.txt not found or empty"; exit 1; }
+        grep -q '^## Posts' public/llms.txt || { echo "❌ FAIL: llms.txt missing Posts section"; exit 1; }
         echo "✅ All critical files present"
 
         # Test 2: Verify glucose widget HTML is present
@@ -178,6 +180,15 @@ jobs:
           exit 1
         fi
         echo "✅ robots.txt accessible (HTTP 200)"
+
+        # Test 6b: Verify llms.txt is accessible
+        echo "🤖 Testing llms.txt..."
+        LLMS_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/llms.txt")
+        if [ "$LLMS_STATUS" != "200" ]; then
+          echo "❌ FAIL: llms.txt returned HTTP $LLMS_STATUS (expected 200)"
+          exit 1
+        fi
+        echo "✅ llms.txt accessible (HTTP 200)"
 
         # Test 7: Verify SEO metadata on live site
         echo "🔍 Checking SEO metadata on live site..."
